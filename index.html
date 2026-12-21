@@ -180,6 +180,7 @@ label{font-size:12.5px;color:var(--mute);display:block;margin-bottom:6px;font-we
 .brand .t{font-size:20px;font-weight:800;color:var(--ink)}
 .brand .s{font-size:12.5px;color:var(--mute);margin-top:4px}
 .sc-pad{padding:0 16px}
+.lnk{display:block;width:100%;margin-top:14px;padding:8px;border:none;background:none;color:var(--ai);font-size:12.5px;font-weight:bold;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 
 /* festival banner, today card, calendar */
 #fxf{position:fixed;top:0;left:0;z-index:39;pointer-events:none}
@@ -251,12 +252,24 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
     </div>
     <div class="card">
       <div class="fi"><label>ایمیل</label><input id="a-em" type="email" dir="ltr" placeholder="email@example.com"></div>
-      <div class="fi"><label>پسورد</label><input id="a-pw" type="password" dir="ltr" placeholder="حداقل 6 کاراکتر"></div>
+      <div class="fi" id="a-pw-row"><label>پسورد</label><input id="a-pw" type="password" dir="ltr" placeholder="حداقل 6 کاراکتر"></div>
       <div id="a-err" class="err"></div><div id="a-ok" class="ok"></div>
       <button id="a-btn" class="btn dk" onclick="doAuth()">ورود</button>
+      <button id="a-forgot" class="lnk" onclick="showForgot(true)">رمز را فراموش کرده‌ای؟</button>
+      <button id="a-back" class="lnk" style="display:none" onclick="showForgot(false)">بازگشت به ورود</button>
     </div>
     <div class="mt" style="text-align:center">اطلاعات شما روی سرور اروپا با رمزنگاری ذخیره میشن</div>
   </div>
+</div></div>
+
+<div id="sc-reset" class="sc"><div class="w">
+  <div class="brand"><div class="logo">💰</div><div class="t">رمز جدید</div><div class="s">برای حساب خودت یک رمز تازه انتخاب کن</div></div>
+  <div class="sc-pad"><div class="card">
+    <div class="fi"><label>رمز جدید</label><input id="r-pw" type="password" dir="ltr" placeholder="حداقل 6 کاراکتر"></div>
+    <div class="fi"><label>تکرار رمز جدید</label><input id="r-pw2" type="password" dir="ltr" placeholder="دوباره وارد کن"></div>
+    <div id="r-err" class="err"></div><div id="r-ok" class="ok"></div>
+    <button id="r-btn" class="btn dk" onclick="doReset()">ذخیره رمز جدید</button>
+  </div></div>
 </div></div>
 
 <div id="sc-setup" class="sc"><div class="w">
@@ -513,7 +526,7 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 var SB=supabase.createClient('https://zzjlecxuufybtpoymhot.supabase.co','eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inp6amxlY3h1dWZ5YnRwb3ltaG90Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODI5Mjk4NzIsImV4cCI6MjA5ODUwNTg3Mn0.o6mEBc3W7gMkvsf4_c8bjVTGsxTFBFoL8g5DLe-gdeY');
-var CU=null,CF=null,CL=[],CE=[],CG=[],INV=[],saveTimer=null,authMode=0,started=false;
+var CU=null,CF=null,CL=[],CE=[],CG=[],INV=[],saveTimer=null,authMode=0,started=false,recov=/type=recovery/.test(location.hash||'')||/type=recovery/.test(location.search||'');
 var selCat='other',selGoalIcon='🎯',loanRecurring=true;
 
 var CATS=[
@@ -569,19 +582,50 @@ function expMonthKey(e){
 }
 
 function showSc(id){
-  ['sc-load','sc-auth','sc-setup','sc-app'].forEach(function(s){g(s).style.display='none';});
+  ['sc-load','sc-auth','sc-reset','sc-setup','sc-app'].forEach(function(s){g(s).style.display='none';});
   if(g(id))g(id).style.display='block';
 }
 
 function authTab(i){
+  g('a-pw-row').style.display='block';g('a-forgot').style.display=i===0?'block':'none';g('a-back').style.display='none';
   authMode=i;
   g('at0').className=i===0?'on':'';g('at1').className=i===1?'on':'';
   tx('a-btn',i===0?'ورود':'ثبت نام');
   msg('a-err','');msg('a-ok','');
 }
 
+function showForgot(on){
+  if(!on){authTab(0);return;}
+  authMode=2;msg('a-err','');msg('a-ok','');
+  g('a-pw-row').style.display='none';g('a-forgot').style.display='none';g('a-back').style.display='block';
+  tx('a-btn','ارسال لینک بازیابی');
+}
+function doReset(){
+  var a=g('r-pw').value,b=g('r-pw2').value;
+  if(a.length<6){msg('r-err','رمز حداقل 6 کاراکتر باشد','err');return;}
+  if(a!==b){msg('r-err','رمز و تکرار آن یکی نیست','err');return;}
+  msg('r-err','');tx('r-btn','...');
+  SB.auth.updateUser({password:a}).then(function(r){
+    tx('r-btn','ذخیره رمز جدید');
+    if(r.error){msg('r-err',r.error.message,'err');return;}
+    msg('r-ok','رمز تغییر کرد','ok');
+    recov=false;
+    try{history.replaceState(null,'',location.pathname);}catch(e){}
+    setTimeout(function(){started=false;SB.auth.getSession().then(function(x){if(x.data&&x.data.session){started=true;CU=x.data.session.user;tx('app-em',CU.email);loadFam();}else showSc('sc-auth');});},900);
+  });
+}
 function doAuth(){
   var em=g('a-em').value.trim(),pw=g('a-pw').value;
+  if(authMode===2){
+    if(!em){msg('a-err','ایمیل الزامی است','err');return;}
+    msg('a-err','');tx('a-btn','...');
+    SB.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname}).then(function(r){
+      tx('a-btn','ارسال لینک بازیابی');
+      if(r.error)msg('a-err',r.error.message,'err');
+      else msg('a-ok','اگر این ایمیل ثبت شده باشد، لینک بازیابی ارسال شد','ok');
+    });
+    return;
+  }
   if(!em||!pw){msg('a-err','ایمیل و پسورد الزامی است','err');return;}
   if(pw.length<6){msg('a-err','پسورد حداقل 6 کاراکتر','err');return;}
   msg('a-err','');tx('a-btn','...');
@@ -604,6 +648,8 @@ function doLogout(){
 }
 
 SB.auth.onAuthStateChange(function(event,session){
+  if(event==='PASSWORD_RECOVERY')recov=true;
+  if(recov&&session){started=true;showSc('sc-reset');return;}
   if((event==='SIGNED_IN'||event==='INITIAL_SESSION')&&session){
     if(!started){started=true;CU=session.user;tx('app-em',CU.email);loadFam();}
   }else if(event==='INITIAL_SESSION'&&!session){showSc('sc-auth');}
