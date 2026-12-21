@@ -216,6 +216,37 @@ label{font-size:12.5px;color:var(--mute);display:block;margin-bottom:6px;font-we
 .fl-in{flex:1;min-width:0}
 .fl-n{font-size:13.5px;font-weight:800}
 .fl-s{font-size:11.5px;color:var(--mute)}
+/* compact home, bottom nav, sheets */
+.w{padding-bottom:104px}
+.hdr{margin:10px 16px 8px;padding:8px 14px;border-radius:20px;font-size:14px}
+.hchips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.hchip{display:flex;align-items:center;gap:8px;min-width:0;border:none;cursor:pointer;background:var(--clay);color:var(--ink);font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:18px;box-shadow:var(--raise-s);text-align:right}
+.hchip b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hchip small{font-size:11px;color:var(--mute);font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hchip .he{font-size:18px;line-height:1}
+.hc-ico{width:30px;height:30px;flex:0 0 30px}
+.hc-ico svg{width:100%;height:100%;display:block;overflow:visible}
+.hd{display:flex;flex-direction:column;min-width:0;line-height:1.5}
+#t0 .card.free{padding:12px 16px;margin-bottom:12px}
+#t0 .card.free #dash-free{font-size:30px}
+#t0 .stat-grid{gap:10px;margin-bottom:12px}
+#t0 .stat-box{padding:10px 8px;border-radius:20px}
+#t0 .stat-val{font-size:17px}
+#t0 .card{margin-bottom:12px}
+#dash-upcoming .row:nth-child(n+3){display:none}
+@media (max-height:700px){#dash-upcoming .row:nth-child(n+2){display:none}#t0 .card.free #dash-free{font-size:26px}
+.hdr{margin:6px 16px 6px;padding:6px 12px}.hchips{margin-bottom:8px}.hchip{padding:6px 10px}
+#t0 .card,#t0 .stat-grid{margin-bottom:8px}#t0 .card.free{padding:8px 16px}#t0 .stat-box{padding:8px 6px}#t0 .stat-grid{gap:8px}
+#t0 .card:last-child{padding:10px 14px}#t0 .card:last-child .ct{margin-bottom:2px!important}.w{padding-bottom:88px}}
+@media (max-height:600px){#t0 .card:last-child{display:none}}
+.bnav{position:fixed;left:0;right:0;bottom:0;z-index:60;display:flex;justify-content:center;padding:0 12px calc(10px + env(safe-area-inset-bottom));pointer-events:none}
+.bnav-in{pointer-events:auto;width:100%;max-width:456px;display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:8px;border-radius:28px;background:var(--clay);box-shadow:var(--raise),0 -2px 18px var(--sh2)}
+.bn{border:none;background:none;border-radius:20px;padding:8px 2px 6px;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--mute);font-size:10.5px;font-weight:bold;cursor:pointer;min-height:52px}
+.bn.on{color:#fff;background:linear-gradient(160deg,var(--btn1),var(--btn2));box-shadow:3px 4px 8px var(--sh),inset 2px 2px 5px rgba(255,255,255,.35),inset -2px -3px 6px rgba(0,0,0,.2)}
+.dpbox.bare{background:none;box-shadow:none;padding:0 12px calc(16px + env(safe-area-inset-bottom))}
+.dpbox.bare .card,.dpbox.bare .fest-card{margin-bottom:12px}
+.mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.mbtn{display:flex;flex-direction:column;align-items:center;gap:6px;border:none;cursor:pointer;border-radius:20px;padding:14px 4px;background:var(--clay);color:var(--ink);font-size:12px;font-weight:bold;box-shadow:var(--raise-s)}
 input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
 input[type=number]{-moz-appearance:textfield}
 button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
@@ -295,46 +326,11 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
       <button class="lo" onclick="doLogout()">خروج</button>
     </div>
   </div>
-  <div class="tbbar">
-    <button class="tb on" id="tb0" onclick="sw(0)"><svg class="ti" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg> خلاصه</button>
-    <button class="tb" id="tb1" onclick="sw(1)"><svg class="ti" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c3 .3 5 2.4 5 5.8"/></svg> خانواده</button>
-    <button class="tb" id="tb2" onclick="sw(2)"><svg class="ti" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg> حقوق</button>
-    <button class="tb" id="tb3" onclick="sw(3)"><svg class="ti" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg> اقساط</button>
-    <button class="tb" id="tb4" onclick="sw(4)"><svg class="ti" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg> هزینه‌ها</button>
-    <button class="tb" id="tb5" onclick="sw(5)"><svg class="ti" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg> اهداف</button>
-    <button class="tb" id="tb6" onclick="sw(6)"><svg class="ti" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg> محاسبه</button>
-    <button class="tb" id="tb7" onclick="sw(7)"><svg class="ti" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7l11-3v3M16 14h2"/></svg> مانده</button>
-    <button class="tb" id="tb8" onclick="sw(8)"><svg class="ti" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg> تقویم</button>
-  </div>
-
   <!-- TAB 0: خلاصه -->
   <div class="tc on" id="t0">
-    <div id="fest-banner"></div>
-    <div class="card hero" id="wx">
-      <div class="wx-top">
-        <button class="pill" onclick="openCity()" aria-label="انتخاب شهر">
-          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
-          <span id="wx-cn">تهران</span>
-          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-        </button>
-        <button class="rbtn" id="wx-rf" onclick="wxRefresh(true)" aria-label="به‌روزرسانی هوا">
-          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>
-        </button>
-      </div>
-      <div class="wx-main">
-        <div class="wx-ico" id="wx-ico"></div>
-        <div class="wx-txt">
-          <div class="wx-temp"><span id="wx-temp">…</span></div>
-          <div class="wx-desc" id="wx-desc">در حال دریافت هوا</div>
-          <div class="wx-sub" id="wx-sub"></div>
-        </div>
-      </div>
-      <div class="wx-chips">
-        <div class="chip"><small>امروز</small><b id="wx-hl">—</b></div>
-        <div class="chip"><small>رطوبت</small><b id="wx-hu">—</b></div>
-        <div class="chip"><small>باد</small><b id="wx-wd">—</b></div>
-      </div>
-      <div class="wx-foot"><span id="wx-date"></span><span id="wx-st"></span></div>
+    <div class="hchips">
+      <button class="hchip" id="hc-date" onclick="openSh('sh-day')" aria-label="تاریخ و مناسبت‌ها"></button>
+      <button class="hchip" onclick="openSh('sh-wx')" aria-label="هوا"><span class="hc-ico" id="hc-wx-ico"></span><b id="hc-wx-t">…</b><small id="hc-wx-c"></small></button>
     </div>
     <div class="card free">
       <div style="font-size:12px;opacity:.8;margin-bottom:4px" id="dash-month">ماه جاری</div>
@@ -509,6 +505,66 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
     <button class="ghost" onclick="selDay('0','هر وقت')">❓ موعد مشخص ندارم</button>
   </div>
 </div>
+
+<!-- Home sheets -->
+<div id="sh-day" class="dpover" onclick="closeSh(event,'sh-day')">
+  <div class="dpbox bare" onclick="event.stopPropagation()">
+    <div id="fest-banner"></div>
+    <button class="ghost" onclick="sw(8)">باز کردن تقویم</button>
+  </div>
+</div>
+<div id="sh-wx" class="dpover" onclick="closeSh(event,'sh-wx')">
+  <div class="dpbox bare" onclick="event.stopPropagation()">
+    <div class="card hero" id="wx">
+      <div class="wx-top">
+        <button class="pill" onclick="openCity()" aria-label="انتخاب شهر">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.1-7-11.5A7 7 0 0 1 19 9.5C19 14.9 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>
+          <span id="wx-cn">تهران</span>
+          <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <button class="rbtn" id="wx-rf" onclick="wxRefresh(true)" aria-label="به‌روزرسانی هوا">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.3-5.7"/><path d="M20 4v5h-5"/></svg>
+        </button>
+      </div>
+      <div class="wx-main">
+        <div class="wx-ico" id="wx-ico"></div>
+        <div class="wx-txt">
+          <div class="wx-temp"><span id="wx-temp">…</span></div>
+          <div class="wx-desc" id="wx-desc">در حال دریافت هوا</div>
+          <div class="wx-sub" id="wx-sub"></div>
+        </div>
+      </div>
+      <div class="wx-chips">
+        <div class="chip"><small>امروز</small><b id="wx-hl">—</b></div>
+        <div class="chip"><small>رطوبت</small><b id="wx-hu">—</b></div>
+        <div class="chip"><small>باد</small><b id="wx-wd">—</b></div>
+      </div>
+      <div class="wx-foot"><span id="wx-date"></span><span id="wx-st"></span></div>
+    </div>
+  </div>
+</div>
+<div id="sh-more" class="dpover" onclick="closeSh(event,'sh-more')">
+  <div class="dpbox" onclick="event.stopPropagation()">
+    <div class="sheet-h"><b>بیشتر</b></div>
+    <div class="mgrid">
+      <button class="mbtn" onclick="sw(1)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16 14.2c3 .3 5 2.4 5 5.8"/></svg><span>خانواده</span></button>
+      <button class="mbtn" onclick="sw(5)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r=".8"/></svg><span>اهداف</span></button>
+      <button class="mbtn" onclick="sw(6)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h2"/></svg><span>محاسبه</span></button>
+      <button class="mbtn" onclick="sw(7)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z"/><path d="M4 7l11-3v3M16 14h2"/></svg><span>مانده</span></button>
+      <button class="mbtn" onclick="sw(8)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>تقویم</span></button>
+    </div>
+    <div class="sec-t">تنظیمات</div>
+    <div class="row" style="border:none"><span style="font-size:13px;font-weight:bold">تم مناسبتی</span><button class="lo" id="more-fest" onclick="moreFest()"></button></div>
+  </div>
+</div>
+
+<nav class="bnav" id="bnav" aria-label="منوی اصلی"><div class="bnav-in">
+  <button class="bn on" id="bn0" onclick="sw(0)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg><span>خانه</span></button>
+  <button class="bn" id="bn4" onclick="sw(4)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h10.2L20 7H6.2"/><circle cx="9" cy="19" r="1.3"/><circle cx="17" cy="19" r="1.3"/></svg><span>هزینه‌ها</span></button>
+  <button class="bn" id="bn2" onclick="sw(2)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg><span>حقوق</span></button>
+  <button class="bn" id="bn3" onclick="sw(3)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg><span>اقساط</span></button>
+  <button class="bn" id="bnM" onclick="openMore()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span>بیشتر</span></button>
+</div></nav>
 
 <!-- City + weather preview sheet -->
 <div id="city-sheet" class="dpover" onclick="closeCity(event)">
@@ -876,14 +932,25 @@ function updGoalSaved(inp){
 
 // TABS
 function sw(i){
-  for(var j=0;j<9;j++){if(g('t'+j))g('t'+j).className='tc';if(g('tb'+j))g('tb'+j).className='tb';}
+  closeSh(null,'sh-more');closeSh(null,'sh-day');closeSh(null,'sh-wx');
+  for(var j=0;j<9;j++){if(g('t'+j))g('t'+j).className='tc';}
+  var ids=['bn0','bn2','bn3','bn4','bnM'],k;
+  for(k=0;k<ids.length;k++)if(g(ids[k]))g(ids[k]).className='bn';
   if(g('t'+i))g('t'+i).className='tc on';
-  if(g('tb'+i))g('tb'+i).className='tb on';
-  try{var tbn=g('tb'+i);if(tbn&&tbn.scrollIntoView)tbn.scrollIntoView({block:'nearest',inline:'center'});}catch(e){}
+  var nb=(i===0||i===2||i===3||i===4)?g('bn'+i):g('bnM');
+  if(nb)nb.className='bn on';
+  try{window.scrollTo(0,0);}catch(e){}
   if(i===4)buildCatGrid();
   if(i===5)buildGoalIcons();
   if(i===8&&window.FEST)FEST.openCal();
 }
+function openSh(id){var e=g(id);if(e)e.style.display='flex';}
+function closeSh(ev,id){var e=g(id);if(e&&(!ev||ev.target===e))e.style.display='none';}
+function openMore(){
+  var b=g('more-fest');if(b)b.textContent=(window.FEST&&FEST.isOff())?'روشن کردن':'خاموش کردن';
+  openSh('sh-more');
+}
+function moreFest(){if(window.FEST){FEST.toggle();openMore();}}
 
 // DAY PICKER
 (function(){
@@ -1490,7 +1557,12 @@ function bannerHtml(){
   if(nx)h+='<div class="tdy-n"><span class="tdy-e">'+nx.f.e+'</span> '+nx.l+' · '+left(nx,now)+'</div>';
   return h+'</div></div>';
 }
-function renderBanner(){ih('fest-banner',bannerHtml());}
+function renderBanner(){
+  ih('fest-banner',bannerHtml());
+  var cur=curr(),j=todayJ(),now=todayMs(),e=$('hc-date');
+  if(!e)return;
+  e.innerHTML=(cur?'<span class="he">'+cur.f.e+'</span>':'<span class="he"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span>')+'<span class="hd"><b>'+(cur?cur.l:WD[wdOf(now)]+' '+fa(j[2])+' '+JM[j[1]-1])+'</b><small>'+(cur?WD[wdOf(now)]+' '+fa(j[2])+' '+JM[j[1]-1]:'تقویم و مناسبت‌ها')+'</small></span>';
+}
 
 function calBuild(){
   var c=ST.cal,now=todayMs(),tj=todayJ(),first=utcOf(c.y,c.m,1),off0=wdOf(first),len=mLen(c.y,c.m),h='',d,k,a,cls,sj,sms,det,rs,r,i,isOff=off();
@@ -1557,6 +1629,7 @@ window.FEST={
   sel:function(d){ST.cal.sel=d;calBuild();},
   pv:function(id){ST.pv=id;sync(true);try{window.scrollTo(0,0);}catch(e){}if(window.sw)window.sw(0);},
   endPv:function(){ST.pv='';sync(true);},
+  isOff:off,
   toggle:function(){lsSet('fest_off',off()?'0':'1');ST.pv='';sync(true);},
   sync:sync,
   init:function(){ST.day=String(todayMs());pxInit();sync(true);setInterval(tick,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden)tick();});}
@@ -2013,6 +2086,8 @@ function render(){
   else if(d)st='آفلاین؛ آخرین داده '+hhmm(WX.at);
   else st='اتصال برقرار نشد؛ دکمه ↻ را بزن';
   var se=$('wx-st');if(se){se.textContent=st;se.className=stc;}
+  var ci=$('hc-wx-ico'),wi=$('wx-ico');if(ci&&wi)ci.innerHTML=wi.innerHTML;
+  tx('hc-wx-t',$('wx-temp').textContent);tx('hc-wx-c',p.n);
 }
 
 /* ---------- city / preview sheet ---------- */
