@@ -5,6 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no">
 <meta name="theme-color" content="#9dd6fa">
 <meta name="mobile-web-app-capable" content="yes">
+<script>
+/* language boot: choose language, direction and load its dictionary before the page is built */
+(function(){var l='fa';try{l=window.localStorage.getItem('lang')||'fa';}catch(e){}
+var ok={fa:1,en:1,ru:1,de:1,zh:1,ar:1,hi:1,tr:1,fr:1,es:1};if(!ok[l])l='fa';
+window.LANG=l;window.I18N={d:{},add:function(c,o){this.d[c]=o;}};
+var h=document.documentElement;h.lang=l;h.dir=(l==='fa'||l==='ar')?'rtl':'ltr';
+if(l!=='fa')document.write('<script src="i18n/'+l+'.js"><\/script>');
+if(l==='zh')document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;800&display=swap">');
+if(l==='hi')document.write('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;700;800&display=swap">');
+})();
+</script>
 <title>مدیریت مالی خانواده</title>
 <link rel="manifest" href="manifest.json">
 <style>
@@ -25,7 +36,7 @@
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{background:#9dd6fa}
-body{font-variant-numeric:tabular-nums;font-family:Tahoma,"Noto Sans Arabic","Segoe UI",system-ui,sans-serif;background:transparent;color:var(--ink);direction:rtl;line-height:1.55;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{font-variant-numeric:tabular-nums;font-family:Tahoma,"Noto Sans Arabic","Segoe UI",system-ui,sans-serif;background:transparent;color:var(--ink);line-height:1.55;overflow-x:hidden;-webkit-text-size-adjust:100%}
 button{font-family:inherit;color:inherit}
 input,select{font-family:inherit}
 
@@ -92,10 +103,10 @@ label{font-size:12.5px;color:var(--mute);display:block;margin-bottom:6px;font-we
 
 /* loans */
 .lrow{position:relative;background:var(--clay);border-radius:22px;padding:11px 20px 11px 12px;margin-bottom:10px;display:flex;align-items:center;gap:8px;box-shadow:var(--raise-s)}
-.lrow:before{content:'';position:absolute;right:7px;top:14px;bottom:14px;width:5px;border-radius:5px;background:var(--st,var(--pos))}
+.lrow:before{content:'';position:absolute;inset-inline-start:7px;top:14px;bottom:14px;width:5px;border-radius:5px;background:var(--st,var(--pos))}
 .loan-ok{--st:var(--pos)}.loan-soon{--st:var(--warn)}.loan-due{--st:var(--neg)}.loan-def{opacity:.55}
-.lai,.gin{width:110px;padding:8px 10px;border:none;border-radius:14px;font-size:13px;text-align:left;outline:none;background:var(--field);color:var(--ink);box-shadow:var(--well)}
-.gin{flex:1;width:auto;text-align:right}
+.lai,.gin{width:110px;padding:8px 10px;border:none;border-radius:14px;font-size:13px;text-align:end;outline:none;background:var(--field);color:var(--ink);box-shadow:var(--well)}
+.gin{flex:1;width:auto;text-align:start}
 .x{width:30px;height:30px;flex:0 0 30px;border-radius:50%;background:var(--clay);color:var(--neg);border:none;font-size:13px;cursor:pointer;box-shadow:var(--raise-s);line-height:1}
 .tgl{font-size:10.5px;padding:3px 10px;border:none;border-radius:12px;cursor:pointer;font-weight:bold}
 .tgl.a{background:var(--pos-bg);color:var(--pos)}.tgl.d{background:var(--warn-bg);color:var(--warn)}
@@ -220,7 +231,7 @@ label{font-size:12.5px;color:var(--mute);display:block;margin-bottom:6px;font-we
 .w{padding-bottom:104px}
 .hdr{margin:10px 16px 8px;padding:8px 14px;border-radius:20px;font-size:14px}
 .hchips{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
-.hchip{display:flex;align-items:center;gap:8px;min-width:0;border:none;cursor:pointer;background:var(--clay);color:var(--ink);font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:18px;box-shadow:var(--raise-s);text-align:right}
+.hchip{display:flex;align-items:center;gap:8px;min-width:0;border:none;cursor:pointer;background:var(--clay);color:var(--ink);font-size:12.5px;font-weight:800;padding:8px 12px;border-radius:18px;box-shadow:var(--raise-s);text-align:start}
 .hchip b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hchip small{font-size:11px;color:var(--mute);font-weight:bold;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .hchip .he{font-size:18px;line-height:1}
@@ -247,6 +258,13 @@ label{font-size:12.5px;color:var(--mute);display:block;margin-bottom:6px;font-we
 .dpbox.bare .card,.dpbox.bare .fest-card{margin-bottom:12px}
 .mgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
 .mbtn{display:flex;flex-direction:column;align-items:center;gap:6px;border:none;cursor:pointer;border-radius:20px;padding:14px 4px;background:var(--clay);color:var(--ink);font-size:12px;font-weight:bold;box-shadow:var(--raise-s)}
+html[lang=zh] body{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif}
+html[lang=hi] body{font-family:"Noto Sans Devanagari","Mangal",system-ui,sans-serif}
+html[lang=en] body,html[lang=ru] body,html[lang=de] body,html[lang=tr] body,html[lang=fr] body,html[lang=es] body{font-family:system-ui,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+html[dir=ltr] .cal-nav svg{transform:scaleX(-1)}
+html[dir=ltr] .hdr .em{text-align:start}
+.langbtn{position:absolute;top:14px;inset-inline-end:16px;z-index:3;display:flex;align-items:center;gap:6px}
+.lang-on{outline:2px solid var(--ai);outline-offset:2px}
 input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none}
 input[type=number]{-moz-appearance:textfield}
 button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
@@ -274,7 +292,7 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
   </div>
 </div>
 
-<div id="sc-auth" class="sc"><div class="w">
+<div id="sc-auth" class="sc"><button class="lo langbtn" onclick="openSh('sh-lang')" aria-label="زبان"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><span class="lang-name"></span></button><div class="w">
   <div class="brand"><div class="logo">💰</div><div class="t">مدیریت مالی خانواده</div><div class="s">حقوق، اقساط و هزینه‌های مشترک</div></div>
   <div class="sc-pad">
     <div class="tog2">
@@ -311,7 +329,7 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
     <div id="inv-cards"></div>
     <div class="card">
       <div class="ct" style="margin-bottom:12px">ایجاد خانواده جدید</div>
-      <div class="fi"><label>نام خانواده</label><input id="f-fname" type="text" dir="rtl" placeholder="مثلا: ساکیان"></div>
+      <div class="fi"><label>نام خانواده</label><input id="f-fname" type="text" dir="auto" placeholder="مثلا: ساکیان"></div>
       <div id="f-err" class="err"></div>
       <button class="btn dk" onclick="createFam()">ایجاد خانواده</button>
     </div>
@@ -355,9 +373,9 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
     <div id="inv-banner"></div>
     <div class="card">
       <div class="ct" style="margin-bottom:12px">اطلاعات خانواده</div>
-      <div class="fi"><label>نام خانواده</label><input id="f_fn" type="text" dir="rtl" oninput="sf('name',this.value)"></div>
-      <div class="fi"><label>نام اقا (همسر اول)</label><input id="f_p1n" type="text" dir="rtl" oninput="sf('p1_name',this.value)"></div>
-      <div class="fi"><label>نام خانم (همسر دوم)</label><input id="f_p2n" type="text" dir="rtl" oninput="sf('p2_name',this.value)"></div>
+      <div class="fi"><label>نام خانواده</label><input id="f_fn" type="text" dir="auto" oninput="sf('name',this.value)"></div>
+      <div class="fi"><label>نام اقا (همسر اول)</label><input id="f_p1n" type="text" dir="auto" oninput="sf('p1_name',this.value)"></div>
+      <div class="fi"><label>نام خانم (همسر دوم)</label><input id="f_p2n" type="text" dir="auto" oninput="sf('p2_name',this.value)"></div>
     </div>
     <div class="card">
       <div class="ct" style="margin-bottom:10px">وضعیت همسر دوم</div>
@@ -401,7 +419,7 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
     <div id="ll"><div class="empty">هنوز قسطی ثبت نشده</div></div>
     <div class="card">
       <div class="ct" style="margin-bottom:10px">+ افزودن قسط / بدهی</div>
-      <div class="fi"><label>نام</label><input id="l_nm" type="text" dir="rtl" placeholder="مثلا: وام مسکن"></div>
+      <div class="fi"><label>نام</label><input id="l_nm" type="text" dir="auto" placeholder="مثلا: وام مسکن"></div>
       <div class="fi"><label>مبلغ (تومان)</label><input id="l_am" type="number" placeholder="0"></div>
       <div class="fi"><label>نوع پرداخت</label>
         <div class="tog2">
@@ -436,7 +454,7 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
       <div class="fi"><label>دسته‌بندی</label>
         <div class="cat-grid" id="cat-grid"></div>
       </div>
-      <div class="fi"><label>شرح (اختیاری)</label><input id="e_nm" type="text" dir="rtl" placeholder="مثلا: قبض برق"></div>
+      <div class="fi"><label>شرح (اختیاری)</label><input id="e_nm" type="text" dir="auto" placeholder="مثلا: قبض برق"></div>
       <div class="fi"><label>مبلغ (تومان)</label><input id="e_am" type="number" placeholder="0"></div>
       <button class="btn dk" onclick="addExp()">ثبت هزینه</button>
     </div>
@@ -448,7 +466,7 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
     <div id="goal-list"></div>
     <div class="card">
       <div class="ct" style="margin-bottom:12px">+ هدف مالی جدید</div>
-      <div class="fi"><label>عنوان هدف</label><input id="g_nm" type="text" dir="rtl" placeholder="مثلا: خرید ماشین"></div>
+      <div class="fi"><label>عنوان هدف</label><input id="g_nm" type="text" dir="auto" placeholder="مثلا: خرید ماشین"></div>
       <div class="fi"><label>آیکون</label>
         <div style="display:flex;gap:8px;flex-wrap:wrap" id="goal-icon-grid"></div>
       </div>
@@ -554,6 +572,8 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
       <button class="mbtn" onclick="sw(8)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg><span>تقویم</span></button>
     </div>
     <div class="sec-t">تنظیمات</div>
+    <div class="row"><span style="font-size:13px;font-weight:bold">زبان</span><button class="lo" onclick="openSh('sh-lang')"><span class="lang-name"></span></button></div>
+    <div class="row"><span style="font-size:13px;font-weight:bold">نوع تقویم</span><button class="lo" id="more-cal" onclick="moreCal()"></button></div>
     <div class="row" style="border:none"><span style="font-size:13px;font-weight:bold">تم مناسبتی</span><button class="lo" id="more-fest" onclick="moreFest()"></button></div>
   </div>
 </div>
@@ -565,6 +585,13 @@ button:focus-visible{outline:2px solid var(--ai);outline-offset:2px}
   <button class="bn" id="bn3" onclick="sw(3)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l9-6 9 6M5 10v8M10 10v8M14 10v8M19 10v8M3 20h18"/></svg><span>اقساط</span></button>
   <button class="bn" id="bnM" onclick="openMore()"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="5" cy="12" r="1.4"/><circle cx="12" cy="12" r="1.4"/><circle cx="19" cy="12" r="1.4"/></svg><span>بیشتر</span></button>
 </div></nav>
+
+<div id="sh-lang" class="dpover" onclick="closeSh(event,'sh-lang')">
+  <div class="dpbox" onclick="event.stopPropagation()">
+    <div class="sheet-h"><b>زبان</b></div>
+    <div class="cgrid" id="lang-grid"></div>
+  </div>
+</div>
 
 <!-- City + weather preview sheet -->
 <div id="city-sheet" class="dpover" onclick="closeCity(event)">
@@ -597,7 +624,7 @@ var CATS=[
 ];
 var GOAL_ICONS=['🏠','🚗','✈️','💰','🎓','💍','📱','🛋️','🎯'];
 
-function fmt(n){return Math.round(n||0).toLocaleString('fa-IR');}
+function fmt(n){return Math.round(n||0).toLocaleString(window.LOC||'fa-IR');}
 function g(id){return document.getElementById(id);}
 function tx(id,v){var e=g(id);if(e)e.textContent=v;}
 function ih(id,v){var e=g(id);if(e)e.innerHTML=v;}
@@ -758,7 +785,7 @@ function renderInvBanner(){
     var fn=(INV[i].families&&INV[i].families.name)?INV[i].families.name:'خانواده';
     h+='<div class="inv" style="margin-bottom:12px">';
     h+='<div style="font-weight:bold;font-size:14px;margin-bottom:6px">🔔 دعوت نامه دریافتی</div>';
-    h+='<div style="font-size:13px;color:var(--mute);margin-bottom:8px">دعوت به پیوستن به خانواده <b>'+fn+'</b></div>';
+    h+='<div style="font-size:13px;color:var(--mute);margin-bottom:8px">'+T('دعوت به پیوستن به خانواده {0}',['<b>'+fn+'</b>'])+'</div>';
     h+='<div class="warnbox">⚠️ با پذیرفتن، همه داده های شما با این خانواده ادغام میشن</div>';
     h+='<div style="display:flex;gap:8px">';
     h+='<button class="btn gr sm" onclick="accI('+i+')">✓ پذیرفتن و ادغام</button>';
@@ -774,7 +801,7 @@ function accI(i){
     p_invite_id:inv.id,
     p_joiner_family_id:CF?CF.id:null
   }).then(function(r){
-    if(r.error){alert('خطا: '+r.error.message);return;}
+    if(r.error){alert(T('خطا: {0}',[r.error.message]));return;}
     started=false;CF=null;CL=[];CE=[];CG=[];
     loadFam();
   });
@@ -948,9 +975,11 @@ function openSh(id){var e=g(id);if(e)e.style.display='flex';}
 function closeSh(ev,id){var e=g(id);if(e&&(!ev||ev.target===e))e.style.display='none';}
 function openMore(){
   var b=g('more-fest');if(b)b.textContent=(window.FEST&&FEST.isOff())?'روشن کردن':'خاموش کردن';
+  var c=g('more-cal');if(c&&window.FEST)c.textContent=FEST.calMode()==='j'?'میلادی':'شمسی';
   openSh('sh-more');
 }
 function moreFest(){if(window.FEST){FEST.toggle();openMore();}}
+function moreCal(){if(window.FEST){FEST.toggleCal();openMore();}}
 
 // DAY PICKER
 (function(){
@@ -960,7 +989,7 @@ function moreFest(){if(window.FEST){FEST.toggle();openMore();}}
     btn.textContent=d;
     btn.setAttribute('data-d',d);
     btn.className='dbtn';
-    btn.onclick=function(){selDay(this.getAttribute('data-d'),'روز '+this.getAttribute('data-d')+'ام');};
+    btn.onclick=function(){selDay(this.getAttribute('data-d'),T('روز {0}ام',[this.getAttribute('data-d')]));};
     grid.appendChild(btn);
   }
 })();
@@ -1023,7 +1052,7 @@ function upd(){
   var totGoalSave=CG.reduce(function(s,g_){return s+(parseFloat(g_.monthly_contribution)||0);},0);
   var freeTotal=((CF.p1_salary||0)+(CF.p2_salary||0))-c.ta-totExp-totGoalSave;
 
-  tx('app-hdr',CF.name?'خانواده '+CF.name:'مدیریت مالی');
+  tx('app-hdr',CF.name?T('خانواده {0}',[CF.name]):'مدیریت مالی');
   tx('dash-month',getMonthLabel());
   tx('dash-free',fmt(freeTotal));
   tx('dash-income',fmt((CF.p1_salary||0)+(CF.p2_salary||0)));
@@ -1040,7 +1069,7 @@ function upd(){
     if(l.deferred||!l.due_day)continue;
     var diff=l.due_day-today;
     var clr=diff<0?'var(--neg)':diff<=3?'var(--warn)':'var(--pos)';
-    var lbl=diff<0?'گذشته':diff===0?'امروز':diff+'روز دیگه';
+    var lbl=diff<0?'گذشته':diff===0?'امروز':T('{0} روز دیگه',[diff]);
     up+='<div class="row"><span style="font-size:13px">'+l.name+'</span>';
     up+='<div style="text-align:left"><div style="font-size:13px">'+fmt(l.amount)+' ت</div>';
     up+='<div style="font-size:11px;color:'+clr+'">'+lbl+'</div></div></div>';
@@ -1053,12 +1082,12 @@ function upd(){
   ih('partner-st','<div class="row"><span class="rl">وضعیت همسر دوم</span><span>'+ps+'</span></div>');
 
   // salaries
-  tx('lb1','همسر اول - '+_1);tx('lb2','همسر دوم - '+_2);
-  tx('lp1s','حقوق '+_1);tx('lp2s','حقوق '+_2);
-  tx('le1','معافیت همسر خانم (%) - حقوق '+_1+' که '+_2+' معاف میکنه');
-  tx('le2','معافیت همسر اقا (%) - حقوق '+_2+' که '+_1+' معاف میکنه');
-  tx('la1','حقوق محاسباتی '+_1);tx('la2','حقوق محاسباتی '+_2);
-  tx('lr1','نسبت '+_1);tx('lr2','نسبت '+_2);
+  tx('lb1',T('همسر اول - {0}',[_1]));tx('lb2',T('همسر دوم - {0}',[_2]));
+  tx('lp1s',T('حقوق {0}',[_1]));tx('lp2s',T('حقوق {0}',[_2]));
+  tx('le1',T('معافیت همسر خانم (%) - حقوق {0} که {1} معاف میکنه',[_1,_2]));
+  tx('le2',T('معافیت همسر اقا (%) - حقوق {0} که {1} معاف میکنه',[_2,_1]));
+  tx('la1',T('حقوق محاسباتی {0}',[_1]));tx('la2',T('حقوق محاسباتی {0}',[_2]));
+  tx('lr1',T('نسبت {0}',[_1]));tx('lr2',T('نسبت {0}',[_2]));
   tx('da1',fmt(c.p1a)+' ت');tx('da2',fmt(c.p2a)+' ت');
   tx('dtr',fmt((CF.p1_salary||0)+(CF.p2_salary||0))+' ت');tx('dtc',fmt(c.tot)+' ت');
   tx('dr1',(c.p1r*100).toFixed(1)+'%');tx('dr2',(c.p2r*100).toFixed(1)+'%');
@@ -1067,10 +1096,10 @@ function upd(){
   tx('cn1',_1);tx('cn2',_2);
   tx('cr1',(c.p1r*100).toFixed(1)+'%');tx('cr2',(c.p2r*100).toFixed(1)+'%');
   tx('co1',fmt(c.p1o)+' ت');tx('co2',fmt(c.p2o)+' ت');tx('co3',fmt(c.p2o)+' ت');
-  tx('cst','وضعیت تسویه '+_2);tx('csl','سهم '+_2+' از اقساط');tx('lpp','پرداخت شده توسط '+_2);
+  tx('cst',T('وضعیت تسویه {0}',[_2]));tx('csl',T('سهم {0} از اقساط',[_2]));tx('lpp',T('پرداخت شده توسط {0}',[_2]));
   var pos=c.p2n>0;
   st('sbox','background',pos?'var(--neg-bg)':'var(--pos-bg)');
-  tx('srl',pos?'مانده دریافتنی از '+_2:_2+' اضافه پرداخت کرده');
+  tx('srl',pos?T('مانده دریافتنی از {0}',[_2]):T('{0} اضافه پرداخت کرده',[_2]));
   tx('srv',fmt(Math.abs(c.p2n))+' ت');st('srv','color',pos?'var(--neg)':'var(--pos)');
 
   // balance tab
@@ -1092,7 +1121,7 @@ function upd(){
     lh+='<div style="flex:1;min-width:0">';
     lh+='<div style="font-size:13px;font-weight:bold;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">'+l.name+'</div>';
     lh+='<div style="display:flex;gap:5px;margin-top:3px;align-items:center">';
-    if(l.due_day)lh+='<span style="font-size:11px;color:var(--mute)">روز '+l.due_day+'ام</span>';
+    if(l.due_day)lh+='<span style="font-size:11px;color:var(--mute)">'+T('روز {0}ام',[l.due_day])+'</span>';
     lh+='<span style="font-size:10px;color:var(--mute)">'+(l.recurring?'ماهانه':'یکبار')+'</span>';
     lh+='<button id="tog_'+l.id+'" class="tgl '+(l.deferred?'d':'a')+'" onclick="togL(this)">'+(l.deferred?'موکول':'فعال')+'</button>';
     lh+='</div></div>';
@@ -1139,7 +1168,7 @@ function upd(){
     gh+='<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">';
     gh+='<div style="display:flex;align-items:center;gap:8px"><span style="font-size:24px">'+gol.icon+'</span>';
     gh+='<div><div style="font-weight:bold;font-size:14px">'+gol.name+'</div>';
-    gh+='<div style="font-size:12px;color:var(--mute)">هدف: '+fmt(gol.target_amount)+' ت</div></div></div>';
+    gh+='<div style="font-size:12px;color:var(--mute)">'+T('هدف: {0} ت',[fmt(gol.target_amount)])+'</div></div></div>';
     gh+='<button id="dgo_'+gol.id+'" class="x" onclick="delG(this)">&#x2715;</button></div>';
     gh+='<div class="prog-bar"><div class="prog-fill" style="width:'+pct+'%"></div></div>';
     gh+='<div style="display:flex;justify-content:space-between;font-size:12px;color:var(--mute);margin-bottom:8px">';
@@ -1158,6 +1187,93 @@ function upd(){
 }
 </script>
 <script>
+/* ===== i18n core: Persian is the source language; other languages come from i18n/<code>.js ===== */
+(function(){
+'use strict';
+var LANGS=[['fa','فارسی'],['en','English'],['ru','Русский'],['de','Deutsch'],['zh','中文'],['ar','العربية'],['hi','हिन्दी'],['tr','Türkçe'],['fr','Français'],['es','Español']];
+var LOCS={fa:'fa-IR',en:'en-US',ru:'ru-RU',de:'de-DE',zh:'zh-CN',ar:'ar-u-nu-latn',hi:'hi-IN-u-nu-latn',tr:'tr-TR',fr:'fr-FR',es:'es-ES'};
+var GRP={en:',',zh:',',hi:',',ar:',',de:'.',es:'.',tr:'.',ru:'\u00a0',fr:'\u00a0'};
+var LC=window.LANG||'fa',D=(window.I18N&&window.I18N.d&&window.I18N.d[LC])||{};
+var LET=/[\u0600-\u06EF\u06FA-\u06FF]/,written=typeof WeakMap!=='undefined'?new WeakMap():null,busy=false;
+window.LOC=LOCS[LC]||'fa-IR';
+function dg(s){
+  return s.replace(/[\u06F0-\u06F9]/g,function(c){return String(c.charCodeAt(0)-0x06F0);})
+          .replace(/[\u0660-\u0669]/g,function(c){return String(c.charCodeAt(0)-0x0660);})
+          .replace(/\u066C/g,GRP[LC]||',').replace(/\u066B/g,'.').replace(/\u066A/g,'%');
+}
+function trText(s){
+  if(LC==='fa'||!s)return s;
+  var out=s,i=s.search(LET),j,core,v;
+  if(i>-1){
+    j=s.length-1;while(j>i&&!LET.test(s.charAt(j)))j--;
+    core=s.slice(i,j+1);v=D[core];
+    if(v!==undefined)out=s.slice(0,i)+v+s.slice(j+1);
+  }
+  return dg(out);
+}
+window.t=function(k){return (LC!=='fa'&&D[k]!==undefined)?D[k]:k;};
+window.T=function(k,a){var s=window.t(k);a=a||[];return s.replace(/\{(\d+)\}/g,function(m,n){return a[n]===undefined?'':a[n];});};
+function doText(n){
+  if(!n||!n.nodeValue)return;
+  if(written&&written.get(n)===n.nodeValue)return;
+  var pr=n.parentNode;if(pr&&(pr.nodeName==='SCRIPT'||pr.nodeName==='STYLE'||pr.nodeName==='TEXTAREA'))return;
+  var o=n.nodeValue,v=trText(o);
+  if(v!==o){n.nodeValue=v;}
+  if(written)written.set(n,n.nodeValue);
+}
+var ATT=['placeholder','aria-label','title'];
+function doEl(e){
+  var k,a,v;
+  for(k=0;k<ATT.length;k++){a=e.getAttribute(ATT[k]);if(a){v=trText(a);if(v!==a)e.setAttribute(ATT[k],v);}}
+}
+function walk(n){
+  var c;
+  if(n.nodeType===3){doText(n);return;}
+  if(n.nodeType!==1)return;
+  if(n.nodeName==='SCRIPT'||n.nodeName==='STYLE')return;
+  doEl(n);
+  for(c=n.firstChild;c;c=c.nextSibling)walk(c);
+}
+function start(){
+  if(LC==='fa')return;
+  document.title=window.t('مدیریت مالی خانواده');
+  busy=true;walk(document.body);busy=false;
+  if(!window.MutationObserver)return;
+  var mo=new MutationObserver(function(ms){
+    var i,k,m,a;
+    if(busy)return;busy=true;
+    try{
+      for(i=0;i<ms.length;i++){
+        m=ms[i];
+        if(m.type==='characterData')doText(m.target);
+        else if(m.type==='attributes')doEl(m.target);
+        else for(k=0;k<m.addedNodes.length;k++)walk(m.addedNodes[k]);
+      }
+    }catch(e){}
+    busy=false;
+  });
+  mo.observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:ATT});
+  var _a=window.alert;window.alert=function(m){_a.call(window,trText(String(m)));};
+  var _c=window.confirm;window.confirm=function(m){return _c.call(window,trText(String(m)));};
+}
+window.I18N={
+  langs:LANGS,cur:LC,
+  set:function(c){try{window.localStorage.setItem('lang',c);}catch(e){}window.location.reload();},
+  name:function(c){var i;for(i=0;i<LANGS.length;i++)if(LANGS[i][0]===c)return LANGS[i][1];return c;}
+};
+window.fmtN=function(n){return Math.round(n||0).toLocaleString(window.LOC);};
+window.digitsN=function(n){return LC==='fa'?String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.charAt(d);}):String(n);};
+window.buildLangSheet=function(){
+  var h='',i;
+  for(i=0;i<LANGS.length;i++)h+='<button class="cbtn'+(LANGS[i][0]===LC?' lang-on':'')+'" onclick="I18N.set(\''+LANGS[i][0]+'\')">'+LANGS[i][1]+'</button>';
+  var e=document.getElementById('lang-grid');if(e)e.innerHTML=h;
+  var n=document.querySelectorAll('.lang-name'),k;for(k=0;k<n.length;k++)n[k].textContent=window.I18N.name(LC);
+};
+document.addEventListener('DOMContentLoaded',function(){window.buildLangSheet();start();});
+if(document.readyState!=='loading'){window.buildLangSheet();start();}
+})();
+</script>
+<script>
 /* ===== Occasions module: Jalali calendar + festival themes (ES5). Defines window.FEST before the weather script. ===== */
 (function(){
 'use strict';
@@ -1166,7 +1282,7 @@ function $(id){return document.getElementById(id);}
 function ih(id,v){var e=$(id);if(e)e.innerHTML=v;}
 function lsGet(k){try{return window.localStorage.getItem(k);}catch(e){return null;}}
 function lsSet(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}
-function fa(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.charAt(d);});}
+function fa(n){return window.digitsN(n);}
 function rr(a,b){return a+Math.random()*(b-a);}
 
 var JM=['فروردین','اردیبهشت','خرداد','تیر','مرداد','شهریور','مهر','آبان','آذر','دی','بهمن','اسفند'];
@@ -1213,8 +1329,23 @@ function csDates(jy){
   while(new Date(last).getUTCDay()!==3)last-=DAY;
   return [jOfUtc(last-DAY),jOfUtc(last)];
 }
-function dtxt(m,d,s){return s>1?fa(d)+' تا '+fa(d+s-1)+' '+JM[m-1]:fa(d)+' '+JM[m-1];}
-function gtxt(ms){var d=new Date(ms);return '<span class="n">'+d.getUTCDate()+' '+GM[d.getUTCMonth()]+' '+d.getUTCFullYear()+'</span>';}
+function lsCm(){var v=lsGet('calmode');return (v==='j'||v==='g')?v:(window.LANG==='fa'?'j':'g');}
+function jmn(m){return t(JM[m-1]);}
+function wdn(i){return t(WD[i]);}
+function gd(ms,o){
+  var l=window.LANG==='fa'?'fa-IR-u-ca-gregory':(window.LOC||'en-US'),k,q={timeZone:'UTC'};
+  for(k in o)q[k]=o[k];
+  try{return new Date(ms).toLocaleDateString(l,q);}catch(e){return '';}
+}
+function dayName(ms){return lsCm()==='j'?wdn(wdOf(ms)):gd(ms,{weekday:'long'});}
+function dmName(ms){var j;if(lsCm()==='j'){j=jOfUtc(ms);return fa(j[2])+' '+jmn(j[1]);}return gd(ms,{day:'numeric',month:'long'});}
+function longDate(j,ms){return lsCm()==='j'?wdn(wdOf(ms))+' '+fa(j[2])+' '+jmn(j[1])+' '+fa(j[0]):gd(ms,{weekday:'long',day:'numeric',month:'long',year:'numeric'});}
+function altDate(ms){var j;if(lsCm()==='j')return gd(ms,{day:'numeric',month:'long',year:'numeric'});j=jOfUtc(ms);return fa(j[2])+' '+jmn(j[1])+' '+fa(j[0]);}
+function rangeTxt(r){
+  if(lsCm()==='j')return r.s>1?fa(r.d)+' '+t('تا')+' '+fa(r.d+r.s-1)+' '+jmn(r.m):fa(r.d)+' '+jmn(r.m);
+  return r.s>1?gd(r.ms,{day:'numeric',month:'long'})+' – '+gd(r.end,{day:'numeric',month:'long'}):gd(r.ms,{day:'numeric',month:'long'});
+}
+function fdw(){var l=window.LANG;return (l==='fa'||l==='ar')?6:(l==='en'||l==='hi')?0:1;}
 
 /* ---------- colour helpers (build readable themes from a few colours) ---------- */
 function hex2(h){h=h.replace('#','');if(h.length===3)h=h.replace(/(.)/g,'$1$1');return [parseInt(h.substr(0,2),16),parseInt(h.substr(2,2),16),parseInt(h.substr(4,2),16)];}
@@ -1427,9 +1558,9 @@ function rows(fromMs){
 }
 function left(r,now){
   var n;
-  if(r.ms<=now&&r.end>=now)return 'امروز';
+  if(r.ms<=now&&r.end>=now)return t('امروز');
   n=Math.round((r.ms-now)/DAY);
-  return n===1?'فردا':fa(n)+' روز دیگر';
+  return n===1?t('فردا'):T('{0} روز دیگر',[fa(n)]);
 }
 
 /* ---------- state ---------- */
@@ -1539,59 +1670,75 @@ function pxInit(){
 }
 
 /* ---------- today banner + calendar ---------- */
-function longDate(j,ms){return WD[wdOf(ms)]+' '+fa(j[2])+' '+JM[j[1]-1]+' '+fa(j[0]);}
+function dayNum(ms){return lsCm()==='j'?fa(jOfUtc(ms)[2]):window.digitsN(new Date(ms).getUTCDate());}
 function bannerHtml(){
-  var cur=curr(),j=todayJ(),now=todayMs(),th,t,h,r,nx;
+  var cur=curr(),j=todayJ(),now=todayMs(),th,tt,h,r,nx;
   if(cur){
-    th=THEMES['f_'+cur.f.id];t=th.sky;
-    h='<div class="fest-card" style="background:linear-gradient(180deg,'+t[0]+' 0%,'+t[1]+' 55%,'+t[2]+' 100%)">';
-    h+='<div class="fest-top"><div class="fest-date">'+longDate(j,now)+' · '+gtxt(now)+'</div>';
-    h+='<div class="fest-name">'+cur.f.e+' '+cur.l+'</div><div class="fest-wish">'+cur.f.w+'</div>';
-    if(cur.pv)h+='<div class="fest-pv"><span>پیش‌نمایش تم</span><button class="lo" onclick="FEST.endPv()">پایان پیش‌نمایش</button></div>';
+    th=THEMES['f_'+cur.f.id];tt=th.sky;
+    h='<div class="fest-card" style="background:linear-gradient(180deg,'+tt[0]+' 0%,'+tt[1]+' 55%,'+tt[2]+' 100%)">';
+    h+='<div class="fest-top"><div class="fest-date">'+longDate(j,now)+' · '+altDate(now)+'</div>';
+    h+='<div class="fest-name">'+cur.f.e+' '+t(cur.l)+'</div><div class="fest-wish">'+t(cur.f.w)+'</div>';
+    if(cur.pv)h+='<div class="fest-pv"><span>'+t('پیش‌نمایش تم')+'</span><button class="lo" onclick="FEST.endPv()">'+t('پایان پیش‌نمایش')+'</button></div>';
     h+='</div><svg class="fest-scene" viewBox="0 0 360 120" preserveAspectRatio="xMidYMax slice" aria-hidden="true">'+S[cur.f.id]()+'</svg></div>';
     return h;
   }
   r=rows(now);nx=r[0];
-  h='<div class="card tdy"><div class="tdy-box"><small>'+WD[wdOf(now)]+'</small><b>'+fa(j[2])+'</b></div>';
-  h+='<div class="tdy-info"><div class="tdy-m">'+JM[j[1]-1]+' '+fa(j[0])+'</div><div class="tdy-g">'+gtxt(now)+'</div>';
-  if(nx)h+='<div class="tdy-n"><span class="tdy-e">'+nx.f.e+'</span> '+nx.l+' · '+left(nx,now)+'</div>';
+  h='<div class="card tdy"><div class="tdy-box"><small>'+dayName(now)+'</small><b>'+dayNum(now)+'</b></div>';
+  h+='<div class="tdy-info"><div class="tdy-m">'+(lsCm()==='j'?jmn(j[1])+' '+fa(j[0]):gd(now,{month:'long',year:'numeric'}))+'</div><div class="tdy-g">'+altDate(now)+'</div>';
+  if(nx)h+='<div class="tdy-n"><span class="tdy-e">'+nx.f.e+'</span> '+t(nx.l)+' · '+left(nx,now)+'</div>';
   return h+'</div></div>';
 }
 function renderBanner(){
   ih('fest-banner',bannerHtml());
-  var cur=curr(),j=todayJ(),now=todayMs(),e=$('hc-date');
+  var cur=curr(),now=todayMs(),e=$('hc-date'),dd;
   if(!e)return;
-  e.innerHTML=(cur?'<span class="he">'+cur.f.e+'</span>':'<span class="he"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span>')+'<span class="hd"><b>'+(cur?cur.l:WD[wdOf(now)]+' '+fa(j[2])+' '+JM[j[1]-1])+'</b><small>'+(cur?WD[wdOf(now)]+' '+fa(j[2])+' '+JM[j[1]-1]:'تقویم و مناسبت‌ها')+'</small></span>';
+  dd=dayName(now)+' '+dmName(now);
+  e.innerHTML=(cur?'<span class="he">'+cur.f.e+'</span>':'<span class="he"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M4 10h16"/></svg></span>')+'<span class="hd"><b>'+(cur?t(cur.l):dd)+'</b><small>'+(cur?dd:t('تقویم و مناسبت‌ها'))+'</small></span>';
 }
 
+function calInit(){
+  var m=lsCm(),j=todayJ(),d=new Date(todayMs());
+  ST.cal=m==='j'?{mode:'j',y:j[0],m:j[1],sel:j[2]}:{mode:'g',y:d.getUTCFullYear(),m:d.getUTCMonth()+1,sel:d.getUTCDate()};
+}
+function calMs(c,d){return c.mode==='j'?utcOf(c.y,c.m,d):Date.UTC(c.y,c.m-1,d);}
 function calBuild(){
-  var c=ST.cal,now=todayMs(),tj=todayJ(),first=utcOf(c.y,c.m,1),off0=wdOf(first),len=mLen(c.y,c.m),h='',d,k,a,cls,sj,sms,det,rs,r,i,isOff=off();
-  h+='<div class="card"><div class="cal-hd"><button class="cal-nav" onclick="FEST.nav(-1)" aria-label="ماه قبل"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><div style="text-align:center"><div class="ct">'+JM[c.m-1]+' '+fa(c.y)+'</div><div class="mt" style="margin:0">'+gtxt(first)+'</div></div><button class="cal-nav" onclick="FEST.nav(1)" aria-label="ماه بعد"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>';
+  if(!ST.cal||ST.cal.mode!==lsCm())calInit();
+  var c=ST.cal,mode=c.mode,now=todayMs(),h='',d,k,a,cls,sj,sms,rs,r,i,isOff=off(),first,len,off0,ms,jj,hol,lbl;
+  if(mode==='j'){first=utcOf(c.y,c.m,1);len=mLen(c.y,c.m);off0=wdOf(first);}
+  else{first=Date.UTC(c.y,c.m-1,1);len=new Date(Date.UTC(c.y,c.m,0)).getUTCDate();off0=(new Date(first).getUTCDay()-fdw()+7)%7;}
+  h+='<div class="card"><div class="cal-hd"><button class="cal-nav" onclick="FEST.nav(-1)" aria-label="'+t('ماه قبل')+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><div style="text-align:center"><div class="ct">'+(mode==='j'?jmn(c.m)+' '+fa(c.y):gd(first,{month:'long',year:'numeric'}))+'</div><div class="mt" style="margin:0">'+altDate(first)+'</div></div><button class="cal-nav" onclick="FEST.nav(1)" aria-label="'+t('ماه بعد')+'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button></div>';
   h+='<div class="cal-grid">';
-  for(k=0;k<7;k++)h+='<div class="cal-wd">'+WDS[k]+'</div>';
+  for(k=0;k<7;k++){
+    if(mode==='j'&&window.LANG==='fa')lbl=WDS[k];
+    else lbl=gd(mode==='j'?Date.UTC(2026,11,26+k):Date.UTC(2026,11,20+((fdw()+k)%7)),{weekday:'short'});
+    h+='<div class="cal-wd">'+lbl+'</div>';
+  }
   for(k=0;k<off0;k++)h+='<div class="cal-d e"></div>';
   for(d=1;d<=len;d++){
-    a=activeFor([c.y,c.m,d]);cls='cal-d';
-    if((off0+d-1)%7===6)cls+=' fri';
+    ms=calMs(c,d);jj=mode==='j'?[c.y,c.m,d]:jOfUtc(ms);
+    a=activeFor(jj);cls='cal-d';
+    hol=(window.LANG==='fa'||window.LANG==='ar')?wdOf(ms)===6:new Date(ms).getUTCDay()===0;
+    if(hol)cls+=' fri';
     if(a)cls+=' fv';
-    if(c.y===tj[0]&&c.m===tj[1]&&d===tj[2])cls+=' td';
-    if(ST.cal.sel===d)cls+=' sel';
-    h+='<button class="'+cls+'" onclick="FEST.sel('+d+')">'+fa(d)+'</button>';
+    if(ms===now)cls+=' td';
+    if(c.sel===d)cls+=' sel';
+    h+='<button class="'+cls+'" onclick="FEST.sel('+d+')">'+window.digitsN(d)+'</button>';
   }
   h+='</div></div>';
-  sms=utcOf(c.y,c.m,c.sel||1);sj=[c.y,c.m,c.sel||1];a=activeFor(sj);
-  h+='<div class="card"><div class="ct">'+longDate(sj,sms)+'</div><div class="mt" style="margin-top:2px">'+gtxt(sms)+'</div>';
-  if(a)h+='<div class="fl-row" style="border:none;padding-bottom:0"><div class="fl-ico">'+a.f.e+'</div><div class="fl-in"><div class="fl-n">'+a.l+'</div><div class="fl-s">'+a.f.w+'</div></div><button class="lo" onclick="FEST.pv(\''+a.f.id+'\')">پیش‌نمایش</button></div>';
-  else h+='<div class="mt">مناسبت ثبت‌شده‌ای برای این روز نیست</div>';
+  sms=calMs(c,c.sel||1);sj=jOfUtc(sms);a=activeFor(sj);
+  h+='<div class="card"><div class="ct">'+longDate(sj,sms)+'</div><div class="mt" style="margin-top:2px">'+altDate(sms)+'</div>';
+  if(a)h+='<div class="fl-row" style="border:none;padding-bottom:0"><div class="fl-ico">'+a.f.e+'</div><div class="fl-in"><div class="fl-n">'+t(a.l)+'</div><div class="fl-s">'+t(a.f.w)+'</div></div><button class="lo" onclick="FEST.pv(\''+a.f.id+'\')">'+t('پیش‌نمایش')+'</button></div>';
+  else h+='<div class="mt">'+t('مناسبت ثبت‌شده‌ای برای این روز نیست')+'</div>';
   h+='</div>';
   rs=rows(now);
-  h+='<div class="card"><div class="ct" style="margin-bottom:4px">مناسبت‌های پیش‌رو</div>';
+  h+='<div class="card"><div class="ct" style="margin-bottom:4px">'+t('مناسبت‌های پیش‌رو')+'</div>';
   for(i=0;i<rs.length;i++){
     r=rs[i];
-    h+='<div class="fl-row"><div class="fl-ico">'+r.f.e+'</div><div class="fl-in"><div class="fl-n">'+r.l+'</div><div class="fl-s">'+dtxt(r.m,r.d,r.s)+' · '+left(r,now)+'</div></div><button class="lo" onclick="FEST.pv(\''+r.f.id+'\')">پیش‌نمایش</button></div>';
+    h+='<div class="fl-row"><div class="fl-ico">'+r.f.e+'</div><div class="fl-in"><div class="fl-n">'+t(r.l)+'</div><div class="fl-s">'+rangeTxt(r)+' · '+left(r,now)+'</div></div><button class="lo" onclick="FEST.pv(\''+r.f.id+'\')">'+t('پیش‌نمایش')+'</button></div>';
   }
   h+='</div>';
-  h+='<div class="card"><div class="row"><span class="rl">تم‌های مناسبتی</span><button class="lo" onclick="FEST.toggle()">'+(isOff?'روشن کردن':'خاموش کردن')+'</button></div><div class="mt">در روز هر مناسبت، رنگ و فضای اپ و تصویر بالای صفحه خلاصه عوض می‌شود</div></div>';
+  h+='<div class="card"><div class="row"><span class="rl">'+t('نوع تقویم')+'</span><button class="lo" onclick="FEST.toggleCal()">'+(mode==='j'?t('میلادی'):t('شمسی'))+'</button></div>';
+  h+='<div class="row" style="border:none"><span class="rl">'+t('تم‌های مناسبتی')+'</span><button class="lo" onclick="FEST.toggle()">'+(isOff?t('روشن کردن'):t('خاموش کردن'))+'</button></div><div class="mt">'+t('در روز هر مناسبت، رنگ و فضای اپ و تصویر بالای صفحه خلاصه عوض می‌شود')+'</div></div>';
   ih('cal-root',h);
 }
 
@@ -1624,7 +1771,10 @@ window.FEST={
   current:curr,
   today:todayJ,
   jalali:{g2j:g2j,j2g:j2g,leap:isLeap,len:mLen,cs:csDates},
-  openCal:function(){var j=todayJ();if(!ST.cal)ST.cal={y:j[0],m:j[1],sel:j[2]};calBuild();},
+  openCal:function(){if(!ST.cal||ST.cal.mode!==lsCm())calInit();calBuild();},
+  calMode:lsCm,
+  toggleCal:function(){lsSet('calmode',lsCm()==='j'?'g':'j');ST.cal=null;sync(true);},
+  dl:function(){var n=todayMs();return dayName(n)+' '+dmName(n);},
   nav:function(n){var c=ST.cal;c.m+=n;if(c.m>12){c.m=1;c.y++;}if(c.m<1){c.m=12;c.y--;}c.sel=1;calBuild();},
   sel:function(d){ST.cal.sel=d;calBuild();},
   pv:function(id){ST.pv=id;sync(true);try{window.scrollTo(0,0);}catch(e){}if(window.sw)window.sw(0);},
@@ -1647,7 +1797,7 @@ function tx(id,v){var e=$(id);if(e)e.textContent=v;}
 function ih(id,v){var e=$(id);if(e)e.innerHTML=v;}
 function lsGet(k){try{return window.localStorage.getItem(k);}catch(e){return null;}}
 function lsSet(k,v){try{window.localStorage.setItem(k,v);}catch(e){}}
-function fa(n){return String(n).replace(/\d/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.charAt(d);}).replace('-','−');}
+function fa(n){return window.digitsN(n).replace('-','−');}
 function rnd(n){return Math.round(n);}
 function rr(a,b){return a+Math.random()*(b-a);}
 function has(v){return v!==null&&v!==undefined&&!isNaN(v);}
@@ -2050,7 +2200,7 @@ function busyUi(on){var b=$('wx-rf');if(b)b.className=on?'rbtn spin':'rbtn';}
 
 /* ---------- render hero + theme ---------- */
 function hhmm(ts){var d=new Date(ts),h=d.getHours(),m=d.getMinutes();return fa((h<10?'0':'')+h+':'+(m<10?'0':'')+m);}
-function dateLine(){try{return new Date().toLocaleDateString('fa-IR',{weekday:'long',day:'numeric',month:'long'});}catch(e){return '';}}
+function dateLine(){try{if(window.FEST&&FEST.dl)return FEST.dl();return new Date().toLocaleDateString(window.LOC||'fa-IR',{weekday:'long',day:'numeric',month:'long'});}catch(e){return '';}}
 function render(){
   var p=place(),d=WX.data,hr=new Date().getHours(),pv=WX.pv?pvInfo(WX.pv):null,kind,day,theme;
   if(pv){theme=pv.k;kind=pv.ik;day=pv.k!=='night';}
@@ -2071,7 +2221,7 @@ function render(){
     desc=pv?pv.n:wxText(d.code,day);
     sub=pv?'پیش‌نمایش حالت':(has(d.fl)?'احساس <span class="n">'+fa(rnd(d.fl))+'°</span>':'');
     tx('wx-hl',(has(d.hi)&&has(d.lo))?'↑'+fa(rnd(d.hi))+'° ↓'+fa(rnd(d.lo))+'°':'—');
-    tx('wx-hu',has(d.h)?fa(rnd(d.h))+'٪':'—');
+    tx('wx-hu',has(d.h)?fa(rnd(d.h))+(window.LANG==='fa'?'٪':'%'):'—');
     tx('wx-wd',has(d.w)?fa(rnd(d.w))+' km/h':'—');
   }else{
     tx('wx-temp','—');
